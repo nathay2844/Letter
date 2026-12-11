@@ -59,7 +59,7 @@ def compose():
         sender=escape(sender),
         note=escape(note),
     )
-except Exception:
+    except Exception:
         return render_template(
             "home.html",
             examples=EXAMPLES,
