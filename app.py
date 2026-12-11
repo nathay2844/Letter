@@ -54,13 +54,13 @@ def compose():
             error="Recipient, sender, and a note are required.",
         ), 400
     source = LAYOUT.replace("NOTE", note)
-    try:
-        rendered = card_template.render(
-        recipient=escape(recipient),
-        sender=escape(sender),
-        note=escape(note),
-    )
-except Exception:
+        try:
+            rendered = card_template.render(
+            recipient=escape(recipient),
+            sender=escape(sender),
+            note=escape(note),
+        )
+    except Exception:
         return render_template(
             "home.html",
             examples=EXAMPLES,
