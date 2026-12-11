@@ -24,12 +24,12 @@ LAYOUT = """
 <article class="letter">
   <p class="dear">Dear {{ recipient }},</p>
   <div class="body">
-NOTE
+    <p>{{ note }}</p>
   </div>
   <p class="sign">— {{ sender }}</p>
 </article>
 """
-
+CARD_TEMPLATE = app.jinja_env.from_string(LAYOUT)
 
 @app.get("/health")
 def health():
@@ -55,11 +55,12 @@ def compose():
         ), 400
     source = LAYOUT.replace("NOTE", note)
     try:
-        rendered = app.jinja_env.from_string(source).render(
-            recipient=escape(recipient),
-            sender=escape(sender),
-        )
-    except Exception:
+    rendered = _CARD_TEMPLATE.render(
+        recipient=escape(recipient),
+        sender=escape(sender),
+        note=escape(note),
+    )
+except Exception:
         return render_template(
             "home.html",
             examples=EXAMPLES,
