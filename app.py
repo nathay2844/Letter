@@ -29,7 +29,7 @@ LAYOUT = """
   <p class="sign">— {{ sender }}</p>
 </article>
 """
-CARD_TEMPLATE = app.jinja_env.from_string(LAYOUT)
+card_template = app.jinja_env.from_string(LAYOUT)
 
 @app.get("/health")
 def health():
@@ -55,7 +55,7 @@ def compose():
         ), 400
     source = LAYOUT.replace("NOTE", note)
     try:
-    rendered = _CARD_TEMPLATE.render(
+    rendered = card_template.render(
         recipient=escape(recipient),
         sender=escape(sender),
         note=escape(note),
